@@ -1,0 +1,12 @@
+services:
+  mawqif:
+    build: .
+    ports:
+      - "4000:4000"
+    environment:
+      JWT_SECRET: ${JWT_SECRET:-mawqif-dev-secret-change-in-production}
+      SEED_DEMO: ${SEED_DEMO:-1}
+    volumes:
+      - mawqif-data:/data
+volumes:
+  mawqif-data:
